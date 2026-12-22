@@ -1,8 +1,8 @@
-_site
-Gemfile.lock
-*.gem
-.sass-cache
-.jekyll-metadata
+.astro/
+dist/
+node_modules/
+.env
+.env.*
 .DS_Store
-.jekyll-cache
-.history/
+.idea/
+npm-debug.log*

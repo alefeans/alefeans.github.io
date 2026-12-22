@@ -1,0 +1,13 @@
+---
+import { tagSlug } from '../lib/posts';
+interface Props { tags: { slug: string; name: string; count?: number }[]; active?: string; showAll?: boolean }
+const { tags, active, showAll = true } = Astro.props;
+---
+<nav class="chips" aria-label="Filter by tag">
+  {showAll && <a class="chip" href="/" aria-current={!active ? 'page' : undefined}>All</a>}
+  {tags.map((t) => (
+    <a class="chip" href={`/tags/${t.slug}/`} aria-current={active === t.slug ? 'page' : undefined}>
+      #{t.name}{t.count !== undefined && <span class="count">{t.count}</span>}
+    </a>
+  ))}
+</nav>

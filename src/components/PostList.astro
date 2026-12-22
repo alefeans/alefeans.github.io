@@ -1,0 +1,20 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate, tagSlug } from '../lib/posts';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ol class="feed">
+  {posts.map((p) => (
+    <li class="feed-item">
+      <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+      <div>
+        <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
+        <p>{p.data.description}</p>
+        <ul class="post-tags" aria-label="Tags">
+          {p.data.tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>#{t}</a></li>)}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ol>

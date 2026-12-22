@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import TagChips from '../components/TagChips.astro';
+import PostList from '../components/PostList.astro';
+import Pagination from '../components/Pagination.astro';
+import { getPosts, tagCounts, PAGE_SIZE } from '../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  return paginate(posts, { pageSize: PAGE_SIZE, props: { tags: tagCounts(posts) } });
+}) satisfies GetStaticPaths;
+
+const { page, tags } = Astro.props;
+---
+<Base title={page.currentPage > 1 ? `Page ${page.currentPage}` : undefined}>
+  {page.currentPage === 1 && (
+    <section class="intro">
+      <h1>Notes on building software, making music, doing maths and breaking things safely.</h1>
+    </section>
+  )}
+  <TagChips tags={tags} />
+  <PostList posts={page.data} />
+  <Pagination page={page} />
+</Base>

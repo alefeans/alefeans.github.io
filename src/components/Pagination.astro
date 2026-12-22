@@ -1,0 +1,11 @@
+---
+interface Props { page: { currentPage: number; lastPage: number; url: { prev?: string; next?: string } } }
+const { page } = Astro.props;
+---
+{page.lastPage > 1 && (
+  <nav class="pager" aria-label="Pages">
+    {page.url.prev ? <a href={page.url.prev} rel="prev">← Newer</a> : <span class="disabled">← Newer</span>}
+    <span class="where">Page {page.currentPage} of {page.lastPage}</span>
+    {page.url.next ? <a href={page.url.next} rel="next">Older →</a> : <span class="disabled">Older →</span>}
+  </nav>
+)}

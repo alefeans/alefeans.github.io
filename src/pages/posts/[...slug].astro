@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingMinutes, tagSlug } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="prose">
+    <header class="post-head">
+      <p class="meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {readingMinutes(post.body)} min read</p>
+      <h1>{post.data.title}</h1>
+      <ul class="post-tags" aria-label="Tags">
+        {post.data.tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>#{t}</a></li>)}
+      </ul>
+    </header>
+    {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[720, 1440]} sizes="(min-width: 760px) 720px, 100vw" />}
+    <Content />
+  </article>
+  <nav class="post-nav" aria-label="More posts">
+    {older ? <a href={`/posts/${older.id}/`}><small>Older</small>{older.data.title}</a> : <span />}
+    {newer ? <a class="right" href={`/posts/${newer.id}/`}><small>Newer</small>{newer.data.title}</a> : <span />}
+  </nav>
+</Base>

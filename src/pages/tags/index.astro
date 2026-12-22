@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import TagChips from '../../components/TagChips.astro';
+import { getPosts, tagCounts } from '../../lib/posts';
+const tags = tagCounts(await getPosts());
+---
+<Base title="Tags">
+  <h1 class="page-title">Tags</h1>
+  <TagChips tags={tags} showAll={false} />
+</Base>

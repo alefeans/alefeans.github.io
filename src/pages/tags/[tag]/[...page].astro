@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import TagChips from '../../../components/TagChips.astro';
+import PostList from '../../../components/PostList.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { getPosts, tagCounts, tagSlug, PAGE_SIZE } from '../../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPosts();
+  const tags = tagCounts(posts);
+  return tags.flatMap((t) =>
+    paginate(posts.filter((p) => p.data.tags.some((x) => tagSlug(x) === t.slug)), {
+      params: { tag: t.slug },
+      pageSize: PAGE_SIZE,
+      props: { tag: t, tags },
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, tag, tags } = Astro.props;
+---
+<Base title={`#${tag.name}`} description={`Posts tagged ${tag.name}`}>
+  <TagChips tags={tags} active={tag.slug} />
+  <p class="filter-note">{tag.count} {tag.count === 1 ? 'post' : 'posts'} tagged <strong>#{tag.name}</strong> · <a href="/">show all</a></p>
+  <PostList posts={page.data} />
+  <Pagination page={page} />
+</Base>

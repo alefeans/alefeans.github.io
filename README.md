@@ -56,7 +56,7 @@ The workflow in `.github/workflows/deploy.yml` runs `npm ci`, builds the site an
 - Content-Security-Policy is a `<meta>` tag with a hash for each script; there are no third-party origins.
 - `package-lock.json` is committed and CI installs with `npm ci`.
 - Dependabot (`.github/dependabot.yml`) opens weekly updates for npm packages and GitHub Actions.
-- Styles allow `'unsafe-inline'` only because Shiki writes per-token colours as inline `style` attributes.
+- Styles allow `'unsafe-inline'` only because Shiki (code colours) and KaTeX (maths layout) write inline `style` attributes.
 
 ## Layout
 

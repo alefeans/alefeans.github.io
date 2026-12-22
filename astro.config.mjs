@@ -22,7 +22,7 @@ export default defineConfig({
   },
   security: {
     csp: {
-      // Scripts stay hash-locked; Shiki's per-token colours need inline style attributes.
+      // Scripts stay hash-locked; Shiki's per-token colours and KaTeX's layout need inline style attributes.
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
       // Everything is served from the same origin; no third-party scripts, fonts or images.
       directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self' data:", "base-uri 'self'", "form-action 'self'"],

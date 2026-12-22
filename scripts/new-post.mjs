@@ -22,7 +22,9 @@ if (existsSync(dir)) {
   process.exit(1);
 }
 mkdirSync(dir, { recursive: true });
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date();
+// Local date parts: toISOString() is UTC, which dates an evening post west of UTC as the next day.
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 // JSON strings are valid YAML, so quoting each value survives colons and commas in titles and tags.
 const yamlTags = (tags.length ? tags : ['notes']).map((t) => JSON.stringify(t)).join(', ');
 writeFileSync(
